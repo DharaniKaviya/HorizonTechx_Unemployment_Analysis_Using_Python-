@@ -1,0 +1,41 @@
+============================================================
+  UNEMPLOYMENT ANALYSIS — KEY INSIGHTS
+  Horizon TechX Data Science Internship
+============================================================
+
+1. Highest Unemployment Region
+   Bihar records the highest average unemployment rate of 19.85%, suggesting structural employment challenges driven by low industrialisation and high rural dependency.
+
+2. Lowest Unemployment Region
+   Gujarat achieves the lowest average unemployment rate of 4.93%, indicating a diversified economy, strong manufacturing/IT base, and better skill-development infrastructure.
+
+3. COVID-19 Shock
+   The average unemployment rate surged from 5.81% (Pre-COVID) to 12.51% (During COVID), representing an increase of 6.70 percentage points — the sharpest economic shock in decades.
+
+4. Peak Unemployment Month
+   Month 4 (April/May) consistently records the highest unemployment (28.55%), driven by post-Rabi harvest completion, seasonal migration disruption, and coinciding with 2020 lockdowns.
+
+5. Urban vs Rural Disparity
+   Urban areas average 10.98% unemployment vs 10.41% in rural areas, reflecting that urban formal-sector workers were more exposed to COVID-19 layoffs while rural MGNREGS buffers provided a safety net.
+
+6. Recovery Trajectory
+   Post-COVID average (6.68%) is lower than During COVID but remains elevated vs Pre-COVID, indicating an incomplete recovery. Sectors like hospitality, retail and construction are still rebuilding.
+
+7. Labour Participation Rate Correlation
+   A negative correlation exists between Labour Participation Rate and Unemployment Rate, suggesting that during crises, discouraged workers exit the labour force, artificially suppressing the unemployment metric.
+
+8. High-Dispersion States
+   States like Bihar and Haryana show the largest standard deviation in unemployment rates, indicating high vulnerability to external shocks and lack of economic resilience compared to Gujarat or Tamil Nadu.
+
+9. Employment Volume vs Rate
+   Despite high absolute employed numbers, large states like Uttar Pradesh and Bihar still struggle with percentage unemployment, highlighting that job quantity != job quality or workforce absorption rate.
+
+10. Seasonal Trend (Non-COVID Years)
+    Even in non-COVID years, Q2 (Apr-Jun) shows elevated unemployment, confirming an agricultural-cycle-linked seasonal pattern. Policymakers should target counter-cyclical public employment in these months.
+
+11. Southern States Resilience
+    Karnataka, Tamil Nadu, and Telangana consistently maintain sub-5% average unemployment, underscoring the economic advantage of IT/services-led growth and higher female labour force participation.
+
+12. Policy Opportunity — Skilling
+    The correlation between low Labour Participation Rate and high unemployment in states like Bihar implies a structural skilling gap. Targeted vocational training and MSME credit access could absorb latent workforce supply.
+

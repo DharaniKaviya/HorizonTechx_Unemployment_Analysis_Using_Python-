@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unemployment Analysis Dashboard | Horizon TechX</title>
+  <meta name="description" content="Professional unemployment analysis dashboard — India state-wise trends, COVID-19 impact, and economic insights by Horizon TechX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="brand-icon">📊</span>
+        <span class="brand-text">UnemploymentAI</span>
+        <span class="brand-badge">Horizon TechX</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero"       class="nav-link active" data-section="hero">Home</a></li>
+        <li><a href="#overview"   class="nav-link" data-section="overview">Overview</a></li>
+        <li><a href="#eda"        class="nav-link" data-section="eda">EDA</a></li>
+        <li><a href="#covid"      class="nav-link" data-section="covid">COVID-19</a></li>
+        <li><a href="#trends"     class="nav-link" data-section="trends">Trends</a></li>
+        <li><a href="#insights"   class="nav-link" data-section="insights">Insights</a></li>
+        <li><a href="#conclusion" class="nav-link" data-section="conclusion">Conclusion</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        Data Science Internship Project — Horizon TechX
+      </div>
+      <h1 class="hero-title">
+        Unemployment<br/>
+        <span class="gradient-text">Analysis</span>
+        <span class="hero-title-sub">Using Python</span>
+      </h1>
+      <p class="hero-desc">
+        A comprehensive exploration of India's labour market from <strong>Jan 2020 – Dec 2021</strong>,
+        covering pre‑pandemic baselines, the devastating COVID‑19 shock, and the road to recovery —
+        powered by Pandas, Seaborn, and Plotly.
+      </p>
+      <div class="hero-cta">
+        <a href="#overview" class="btn btn-primary">
+          <span>Explore Dashboard</span>
+          <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </a>
+        <a href="#insights" class="btn btn-ghost">Key Insights</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat" data-value="560" data-suffix="+">
+          <span class="hs-val" id="hs0">0</span>
+          <span class="hs-label">Data Records</span>
+        </div>
+        <div class="hero-stat" data-value="15" data-suffix="">
+          <span class="hs-val" id="hs1">0</span>
+          <span class="hs-label">Indian States</span>
+        </div>
+        <div class="hero-stat" data-value="17" data-suffix="">
+          <span class="hs-val" id="hs2">0</span>
+          <span class="hs-label">Visualisations</span>
+        </div>
+        <div class="hero-stat" data-value="12" data-suffix="">
+          <span class="hs-val" id="hs3">0</span>
+          <span class="hs-label">Insights</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══ OVERVIEW KPI STRIP ════════════════════════════════════════ -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">At a Glance</span>
+        <h2 class="section-title">Key Metrics</h2>
+        <p class="section-sub">High-level numbers extracted from the cleaned dataset</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-icon">🔴</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="19.85" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">Highest Avg UR</div>
+            <div class="kpi-sub">Bihar — structural employment challenges</div>
+          </div>
+          <div class="kpi-sparkline kpi-spark-up"></div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-icon">🟢</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="4.93" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">Lowest Avg UR</div>
+            <div class="kpi-sub">Gujarat — diversified IT/manufacturing economy</div>
+          </div>
+          <div class="kpi-sparkline kpi-spark-down"></div>
+        </div>
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="5.81" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">Pre-COVID Avg</div>
+            <div class="kpi-sub">Jan 2020 – Feb 2020 baseline</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="28.55" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">Peak Unemployment</div>
+            <div class="kpi-sub">April 2020 — lockdown shock month</div>
+          </div>
+          <div class="kpi-sparkline kpi-spark-spike"></div>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-icon">🦠</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="12.51" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">During COVID Avg</div>
+            <div class="kpi-sub">Mar 2020 – Jun 2021 — +6.70 pp spike</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-icon">🔄</div>
+          <div class="kpi-body">
+            <div class="kpi-val" data-target="6.68" data-decimals="2" data-suffix="%">0%</div>
+            <div class="kpi-label">Post-COVID Avg</div>
+            <div class="kpi-sub">Jul 2021 – Dec 2021 — recovering, not healed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COVID comparison bar -->
+      <div class="covid-bar-card glass-card">
+        <h3 class="card-title">COVID-19 Era Comparison</h3>
+        <div class="era-bars">
+          <div class="era-row">
+            <span class="era-name">Pre-COVID</span>
+            <div class="era-track">
+              <div class="era-fill era-pre"  style="--w: 20.4%">
+                <span>5.81%</span>
+              </div>
+            </div>
+          </div>
+          <div class="era-row">
+            <span class="era-name">During COVID</span>
+            <div class="era-track">
+              <div class="era-fill era-covid" style="--w: 44%">
+                <span>12.51%</span>
+              </div>
+            </div>
+          </div>
+          <div class="era-row">
+            <span class="era-name">Post-COVID</span>
+            <div class="era-track">
+              <div class="era-fill era-post" style="--w: 23.5%">
+                <span>6.68%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="era-note">↑ COVID-19 more than doubled the average unemployment rate. Recovery is underway but incomplete.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EDA GALLERY ═══════════════════════════════════════════════ -->
+  <section class="section section-dark" id="eda">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Part 4</span>
+        <h2 class="section-title">Exploratory Data Analysis</h2>
+        <p class="section-sub">Eight core visualisations — count plots, bar charts, heatmaps, and correlation matrices</p>
+      </div>
+
+      <!-- Chart filter tabs -->
+      <div class="chart-tabs" id="edaTabs">
+        <button class="chart-tab active" data-filter="all">All Charts</button>
+        <button class="chart-tab" data-filter="distribution">Distribution</button>
+        <button class="chart-tab" data-filter="comparison">Comparison</button>
+        <button class="chart-tab" data-filter="correlation">Correlation</button>
+      </div>
+
+      <div class="chart-grid" id="edaGrid">
+        <div class="chart-card" data-category="comparison" data-index="0">
+          <div class="chart-img-wrap">
+            <img src="../images/01_count_plot_records_per_region.png" alt="Count plot — records per region" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/01_count_plot_records_per_region.png" data-title="Count Plot — Records per Region">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Count Plot</h4>
+            <p>Records per Indian state — equal coverage across all 15 regions</p>
+          </div>
+        </div>
+
+        <div class="chart-card" data-category="comparison" data-index="1">
+          <div class="chart-img-wrap">
+            <img src="../images/02_bar_chart_avg_unemployment_by_region.png" alt="Bar chart — avg unemployment by region" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/02_bar_chart_avg_unemployment_by_region.png" data-title="Average Unemployment Rate by Region">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Bar Chart — Avg UR by Region</h4>
+            <p>Bihar leads (19.85%) vs Gujarat (4.93%) — a 15 pp spread between extremes</p>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card-wide" data-category="comparison" data-index="2">
+          <div class="chart-img-wrap">
+            <img src="../images/03_line_chart_national_unemployment_trend.png" alt="National unemployment trend over time" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/03_line_chart_national_unemployment_trend.png" data-title="National Unemployment Trend Over Time">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>National Unemployment Trend</h4>
+            <p>Two distinct spikes (Apr 2020 & Apr 2021) clearly map to lockdown waves — the red shaded band marks the COVID-19 period</p>
+          </div>
+        </div>
+
+        <div class="chart-card" data-category="distribution" data-index="3">
+          <div class="chart-img-wrap">
+            <img src="../images/04_pie_chart_urban_vs_rural.png" alt="Urban vs Rural unemployment share" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/04_pie_chart_urban_vs_rural.png" data-title="Urban vs Rural Unemployment Share">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Urban vs Rural Share</h4>
+            <p>Urban (52.6%) vs Rural (47.4%) — formal sector workers bore a greater COVID burden</p>
+          </div>
+        </div>
+
+        <div class="chart-card" data-category="distribution" data-index="4">
+          <div class="chart-img-wrap">
+            <img src="../images/05_histogram_unemployment_distribution.png" alt="Histogram — unemployment distribution" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/05_histogram_unemployment_distribution.png" data-title="Unemployment Rate Distribution">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>UR Distribution Histogram</h4>
+            <p>Right-skewed distribution — most months cluster around 5–8%, with COVID spike pulling the tail</p>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card-wide" data-category="distribution" data-index="5">
+          <div class="chart-img-wrap">
+            <img src="../images/06_boxplot_unemployment_by_region.png" alt="Box plot — unemployment by region" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/06_boxplot_unemployment_by_region.png" data-title="Box Plot — Unemployment by Region">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Box Plot — Regional Spread</h4>
+            <p>Bihar and Haryana show the widest IQR — highest volatility. Karnataka and Gujarat show tight, low ranges</p>
+          </div>
+        </div>
+
+        <div class="chart-card chart-card-wide" data-category="correlation" data-index="6">
+          <div class="chart-img-wrap">
+            <img src="../images/07_heatmap_region_month_unemployment.png" alt="Heatmap — region × month" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/07_heatmap_region_month_unemployment.png" data-title="Heatmap — Region × Month Unemployment">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Heatmap — Region × Month</h4>
+            <p>April–May columns light up bright red across all states — unmistakable lockdown signature in the data</p>
+          </div>
+        </div>
+
+        <div class="chart-card" data-category="correlation" data-index="7">
+          <div class="chart-img-wrap">
+            <img src="../images/08_correlation_matrix.png" alt="Correlation matrix" loading="lazy" />
+            <div class="chart-overlay">
+              <button class="btn-expand" data-img="../images/08_correlation_matrix.png" data-title="Correlation Matrix">
+                <svg viewBox="0 0 24 24"><path d="M15 3l2.3 2.3-2.89 2.87 1.42 1.42L18.7 6.7 21 9V3zM3 9l2.3-2.3 2.87 2.89 1.42-1.42L6.7 5.3 9 3H3zm6 12l-2.3-2.3 2.89-2.87-1.42-1.42L5.3 17.3 3 15v6zm12-6l-2.3 2.3-2.87-2.89-1.42 1.42 2.89 2.87L15 21h6z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="chart-info">
+            <h4>Correlation Matrix</h4>
+            <p>Strong negative r between Labour Participation Rate and UR — the discouraged worker effect</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COVID-19 ANALYSIS ═════════════════════════════════════════ -->
+  <section class="section" id="covid">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag covid-tag">Part 5</span>
+        <h2 class="section-title">COVID‑19 Impact Analysis</h2>
+        <p class="section-sub">Quantifying the pandemic's devastating effect on India's labour market</p>
+      </div>
+
+      <div class="timeline-strip">
+        <div class="tl-phase tl-pre">
+          <div class="tl-dot"></div>
+          <div class="tl-label">Pre-COVID</div>
+          <div class="tl-dates">Jan 2020 – Feb 2020</div>
+          <div class="tl-rate">5.81%</div>
+        </div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-phase tl-during">
+          <div class="tl-dot"></div>
+          <div class="tl-label">During COVID</div>
+          <div class="tl-dates">Mar 2020 – Jun 2021</div>
+          <div class="tl-rate">12.51%</div>
+        </div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-phase tl-post">
+          <div class="tl-dot"></div>
+          <div class="tl-label">Post-COVID</div>
+          <div class="tl-dates">Jul 2021 – Dec 2021</div>
+          <div class="tl-rate">6.68%</div>
+        </div>
+      </div>
+
+      <div class="covid-charts-grid">
+        <div class="chart-card-lg glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/09_covid_era_avg_unemployment.png" alt="COVID era average unemployment" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Era Comparison Bar</h4>
+            <p>During COVID nearly doubled the pre-pandemic rate — the fastest economic shock in modern Indian history</p>
+          </div>
+        </div>
+        <div class="chart-card-lg glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/10_covid_timeline_unemployment.png" alt="COVID timeline unemployment" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>COVID-19 Timeline</h4>
+            <p>Colour-coded line chart showing two distinct crisis peaks and a gradual recovery slope into late 2021</p>
+          </div>
+        </div>
+        <div class="chart-card-lg glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/11_covid_boxplot.png" alt="COVID era box plot" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Distribution by Era</h4>
+            <p>During COVID shows the widest IQR — extreme variance between lockdown peak and partial unlock months</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact stats row -->
+      <div class="impact-row">
+        <div class="impact-stat">
+          <div class="impact-icon" style="background: linear-gradient(135deg,#e74c3c,#c0392b)">↑</div>
+          <div class="impact-body">
+            <div class="impact-val">+6.70 pp</div>
+            <div class="impact-desc">Unemployment surge during COVID vs pre-pandemic</div>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-icon" style="background: linear-gradient(135deg,#f39c12,#d35400)">📍</div>
+          <div class="impact-body">
+            <div class="impact-val">April 2020</div>
+            <div class="impact-desc">Worst single month — national avg hit 28.55%</div>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-icon" style="background: linear-gradient(135deg,#9b59b6,#8e44ad)">⚠</div>
+          <div class="impact-body">
+            <div class="impact-val">2× Spike</div>
+            <div class="impact-desc">Urban areas twice as volatile as rural during lockdown</div>
+          </div>
+        </div>
+        <div class="impact-stat">
+          <div class="impact-icon" style="background: linear-gradient(135deg,#3498db,#2980b9)">↓</div>
+          <div class="impact-body">
+            <div class="impact-val">+0.87 pp</div>
+            <div class="impact-desc">Post-COVID still above pre-COVID — incomplete recovery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRENDS ════════════════════════════════════════════════════ -->
+  <section class="section section-dark" id="trends">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Part 6</span>
+        <h2 class="section-title">Trend Analysis</h2>
+        <p class="section-sub">Monthly patterns, state rankings, and urban–rural dynamics</p>
+      </div>
+
+      <div class="trends-grid">
+        <div class="trend-card glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/12_monthly_trend.png" alt="Monthly trend" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Monthly Unemployment Trend</h4>
+            <p>April is consistently the peak month — agricultural cycle end + COVID overlap creates a perfect storm each year</p>
+          </div>
+        </div>
+        <div class="trend-card glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/13_statewise_urban_rural_comparison.png" alt="Statewise urban vs rural" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>State-wise Urban vs Rural</h4>
+            <p>Punjab and Haryana show the largest Urban–Rural gap; Gujarat and Karnataka are most balanced</p>
+          </div>
+        </div>
+        <div class="trend-card glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/14_top_bottom_5_states.png" alt="Top and bottom states" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Highest &amp; Lowest States</h4>
+            <p>Bihar, Haryana, Punjab top the list. Gujarat, Karnataka, Tamil Nadu remain the most resilient economies</p>
+          </div>
+        </div>
+        <div class="trend-card trend-card-wide glass-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/15_yoy_selected_states.png" alt="Year-over-year selected states" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Year-over-Year — Selected States</h4>
+            <p>Dual-peak pattern visible in all states (2020 &amp; 2021 lockdowns). Recovery slopes differ dramatically by state</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plotly interactive section -->
+      <div class="plotly-row">
+        <div class="glass-card plotly-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/16_plotly_state_avg_ur.png" alt="Plotly state avg UR" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Interactive — State Avg UR <span class="tag-plotly">Plotly</span></h4>
+            <p>Colour-intensity encodes unemployment severity — Bihar's bar stands far above the national average</p>
+          </div>
+        </div>
+        <div class="glass-card plotly-card">
+          <div class="chart-img-wrap no-hover">
+            <img src="../images/17_plotly_urban_rural_timeline.png" alt="Plotly urban rural timeline" loading="lazy" />
+          </div>
+          <div class="chart-info">
+            <h4>Interactive — Urban vs Rural <span class="tag-plotly">Plotly</span></h4>
+            <p>Dashed vs solid lines distinguish COVID eras; urban and rural curves diverge sharply during April peaks</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INSIGHTS ══════════════════════════════════════════════════ -->
+  <section class="section" id="insights">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Part 7</span>
+        <h2 class="section-title">Business Insights</h2>
+        <p class="section-sub">Twelve data-driven findings with policy implications</p>
+      </div>
+
+      <div class="insights-grid">
+
+        <div class="insight-card ins-red">
+          <div class="ins-number">01</div>
+          <div class="ins-icon">🔴</div>
+          <h4>Highest Unemployment Region</h4>
+          <p>Bihar records <strong>19.85%</strong> average unemployment — driven by low industrialisation, minimal IT presence, and heavy agricultural dependency.</p>
+          <div class="ins-tag">Regional Disparity</div>
+        </div>
+
+        <div class="insight-card ins-green">
+          <div class="ins-number">02</div>
+          <div class="ins-icon">🟢</div>
+          <h4>Lowest Unemployment Region</h4>
+          <p>Gujarat achieves <strong>4.93%</strong> — a testament to its diversified manufacturing base, MSME density, and strong entrepreneurial ecosystem.</p>
+          <div class="ins-tag">Economic Resilience</div>
+        </div>
+
+        <div class="insight-card ins-orange">
+          <div class="ins-number">03</div>
+          <div class="ins-icon">🦠</div>
+          <h4>COVID-19 Economic Shock</h4>
+          <p>Unemployment surged from <strong>5.81% → 12.51%</strong>, a <strong>+6.70 percentage-point</strong> spike — the largest recorded labour market shock in modern Indian history.</p>
+          <div class="ins-tag">COVID Impact</div>
+        </div>
+
+        <div class="insight-card ins-purple">
+          <div class="ins-number">04</div>
+          <div class="ins-icon">📅</div>
+          <h4>Peak Unemployment Month</h4>
+          <p>April consistently records <strong>28.55%</strong> unemployment — aligned with post-Rabi harvest completion, seasonal migration disruption, and COVID lockdown timing.</p>
+          <div class="ins-tag">Seasonal Pattern</div>
+        </div>
+
+        <div class="insight-card ins-blue">
+          <div class="ins-number">05</div>
+          <div class="ins-icon">🏙️</div>
+          <h4>Urban vs Rural Disparity</h4>
+          <p>Urban areas averaged <strong>10.98%</strong> vs Rural <strong>10.41%</strong>. During COVID, urban formal-sector workers faced abrupt layoffs while MGNREGS buffered rural workers.</p>
+          <div class="ins-tag">Area Comparison</div>
+        </div>
+
+        <div class="insight-card ins-teal">
+          <div class="ins-number">06</div>
+          <div class="ins-icon">🔄</div>
+          <h4>Incomplete Recovery</h4>
+          <p>Post-COVID average of <strong>6.68%</strong> exceeds the pre-COVID baseline of <strong>5.81%</strong>. Hospitality, retail, and construction are still rebuilding capacity.</p>
+          <div class="ins-tag">Recovery Gap</div>
+        </div>
+
+        <div class="insight-card ins-pink">
+          <div class="ins-number">07</div>
+          <div class="ins-icon">📉</div>
+          <h4>Labour Participation Paradox</h4>
+          <p>A <strong>negative correlation</strong> links Labour Participation Rate to Unemployment — during crises, discouraged workers exit the workforce, masking the true scale of joblessness.</p>
+          <div class="ins-tag">Statistical Insight</div>
+        </div>
+
+        <div class="insight-card ins-yellow">
+          <div class="ins-number">08</div>
+          <div class="ins-icon">📊</div>
+          <h4>High-Dispersion States</h4>
+          <p>Bihar and Haryana show the <strong>widest IQR</strong> in unemployment — indicating structural vulnerability and low resilience to external shocks versus Gujarat or Tamil Nadu.</p>
+          <div class="ins-tag">Volatility Analysis</div>
+        </div>
+
+        <div class="insight-card ins-red">
+          <div class="ins-number">09</div>
+          <div class="ins-icon">⚖️</div>
+          <h4>Volume ≠ Quality</h4>
+          <p>States like UP and Bihar employ millions in absolute terms yet suffer high percentage unemployment — confirming that <strong>job quantity ≠ workforce absorption quality</strong>.</p>
+          <div class="ins-tag">Employment Quality</div>
+        </div>
+
+        <div class="insight-card ins-green">
+          <div class="ins-number">10</div>
+          <div class="ins-icon">🌱</div>
+          <h4>Agricultural Seasonality</h4>
+          <p>Even in non-COVID years, Q2 (Apr–Jun) shows elevated unemployment — confirming a <strong>recurring agricultural-cycle pattern</strong> requiring counter-cyclical public employment.</p>
+          <div class="ins-tag">Seasonal Trend</div>
+        </div>
+
+        <div class="insight-card ins-blue">
+          <div class="ins-number">11</div>
+          <div class="ins-icon">💻</div>
+          <h4>Southern States Resilience</h4>
+          <p>Karnataka, Tamil Nadu, and Telangana maintain <strong>sub-5% average unemployment</strong> — underlining the economic dividend of IT/services-led growth and higher female LPR.</p>
+          <div class="ins-tag">Policy Blueprint</div>
+        </div>
+
+        <div class="insight-card ins-purple">
+          <div class="ins-number">12</div>
+          <div class="ins-icon">🎓</div>
+          <h4>Skilling Gap Opportunity</h4>
+          <p>Low LPR + high UR in Bihar signals a <strong>structural skilling deficit</strong>. Targeted vocational training and MSME credit access could absorb the latent workforce supply.</p>
+          <div class="ins-tag">Policy Recommendation</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONCLUSION ════════════════════════════════════════════════ -->
+  <section class="section section-dark" id="conclusion">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Part 8</span>
+        <h2 class="section-title">Conclusion &amp; Future Scope</h2>
+        <p class="section-sub">Major findings, policy recommendations, and the road ahead</p>
+      </div>
+
+      <div class="conclusion-grid">
+        <div class="conc-card glass-card">
+          <div class="conc-icon">📌</div>
+          <h3>Major Findings</h3>
+          <ul>
+            <li>COVID-19 caused a <strong>2.15× surge</strong> in avg unemployment (5.81% → 12.51%)</li>
+            <li>Bihar is India's most unemployment-affected state; Gujarat the least</li>
+            <li>Urban unemployment spiked sharper but recovered faster than rural</li>
+            <li>April is the structural unemployment peak every year — seasonal + pandemic overlap</li>
+            <li>Post-2021 recovery is underway but remains 0.87 pp above pre-pandemic levels</li>
+          </ul>
+        </div>
+
+        <div class="conc-card glass-card">
+          <div class="conc-icon">🏛️</div>
+          <h3>Policy Recommendations</h3>
+          <ul>
+            <li>Extend <strong>MGNREGS</strong> to cover urban informal workers during crises</li>
+            <li>Boost <strong>MSME credit</strong> access for rapid employment recovery</li>
+            <li>Scale <strong>PM Kaushal Vikas Yojana</strong> in Bihar, Haryana, Rajasthan, Punjab</li>
+            <li>Create <strong>counter-cyclical employment schemes</strong> targeting Q2 (Apr–Jun)</li>
+            <li>Incentivise <strong>IT/services sector</strong> investment in high-unemployment states</li>
+          </ul>
+        </div>
+
+        <div class="conc-card glass-card">
+          <div class="conc-icon">🔮</div>
+          <h3>Future Scope</h3>
+          <ul>
+            <li>Integrate <strong>GDP, CPI &amp; FDI</strong> for multivariate regression models</li>
+            <li>Build <strong>SARIMA / Facebook Prophet</strong> unemployment forecasting</li>
+            <li>Develop <strong>district-level granularity</strong> for targeted policy</li>
+            <li>Deploy a <strong>Streamlit/Dash dashboard</strong> for real-time monitoring</li>
+            <li>Incorporate <strong>real CMIE/PLFS</strong> national datasets for validation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tech stack badges -->
+      <div class="tech-stack">
+        <h3 class="tech-title">Built With</h3>
+        <div class="tech-badges">
+          <span class="tech-badge">🐍 Python 3.11</span>
+          <span class="tech-badge">🐼 Pandas</span>
+          <span class="tech-badge">🔢 NumPy</span>
+          <span class="tech-badge">📊 Matplotlib</span>
+          <span class="tech-badge">🎨 Seaborn</span>
+          <span class="tech-badge">⚡ Plotly</span>
+          <span class="tech-badge">📓 Jupyter</span>
+          <span class="tech-badge">💻 VS Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-icon">📊</span>
+          <span>UnemploymentAI</span>
+        </div>
+        <p class="footer-copy">
+          Built with ❤️ for the <strong>Horizon TechX Data Science Internship</strong> · 2024
+        </p>
+        <p class="footer-copy" style="opacity:0.4; font-size:0.75rem; margin-top:0.25rem;">
+          Dataset: India State-wise Labour Statistics · Jan 2020 – Dec 2021
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ LIGHTBOX ══════════════════════════════════════════════════ -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-content">
+      <button class="lb-close" id="lbClose">✕</button>
+      <div class="lb-title" id="lbTitle"></div>
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev">‹ Prev</button>
+        <button class="lb-btn" id="lbNext">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BACK TO TOP ═══════════════════════════════════════════════ -->
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
